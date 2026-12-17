@@ -639,24 +639,16 @@
         <table style="width:95%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
         
         <!-- DragAnything -->
-          <tr onmouseout="DragAnything_stop()" onmouseover="DragAnything_start()">
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='DragAnything'>
-                  <img src='images/Draganything1.jpg'>
-                </div>
-                <img src='images/Draganything1.jpg'>
+          <tr>
+            <td style="padding:5px;width:25%;vertical-align:top">
+              <div class="one" id="DragAnything">
+                <a href="https://weijiawu.github.io/draganything_page/" target="_blank">
+                  <video src="media/draganything.mp4" poster="images/draganything-preview.jpg"
+                         width="180" height="116" autoplay muted loop playsinline
+                         aria-label="DragAnything motion control demo"
+                         style="display:block;object-fit:cover;border-radius:6px"></video>
+                </a>
               </div>
-              <script type="text/javascript">
-                function DragAnything_start() {
-                  document.getElementById('DragAnything_PTDQ').style.opacity = "1";
-                }
-
-                function DragAnything_stop() {
-                  document.getElementById('DragAnything_PTDQ').style.opacity = "0";
-                }
-                  DragAnything_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/pdf/2403.07420" target="_blank">
