@@ -204,10 +204,9 @@
                             <li><font size=3.5">[Mar. 2024]: <i><b>One</b></i> paper (<a href="https://arxiv.org/abs/2203.10539" target="_blank"><font size="3">TransDETR</font></a>) got accepted in <b>IJCV</b> 2024!</font></li>
                             <li><font size=3.5">[Feb. 2024]: <i><b>One</b></i> paper (<a href="https://openaccess.thecvf.com/content/CVPR2024/html/Fan_DiverGen_Improving_Instance_Segmentation_by_Learning_Wider_Data_Distribution_with_CVPR_2024_paper.html" target="_blank"><font size="3">DiverGen</font></a>) got accepted in <b>CVPR</b> 2024!</font></li>
                             <li><font size=3.5">[Jan. 2024]: Got my Ph.D. degree from Zhejiang University!</font></li>
-                            <li><font size=3.5">[Jan. 2024]: <i><b>One</b></i> paper (<a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank"><font size="3">EfficientDM</font></a>) got accepted in <b>ICLR</b> 2024 (spotlight)!</font></li>
                             <li><font size=3.5">[Nov. 2023]: <i><b>One</b></i> paper (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320323008749" target="_blank"><font size="3">DSText V2</font></a>) got accepted in <b>Pattern Recognition</b> 2024!</font></li>
                             <li><font size=3.5">[Nov. 2023]: <i><b>One</b></i> paper (<a href="https://arxiv.org/abs/2311.17450" target="_blank"><font size="3">CisDQ</font></a>) got accepted in <b>IEEE TCSVT</b> 2023!</font></li>
-                            <li><font size=3.5">[Sep 2023]: <i><b>Three</b></i> papers (<a href="https://arxiv.org/abs/2308.06160" target="_blank"><font size="3">DatasetDM</font></a>, <a href="https://arxiv.org/abs/2305.18292" target="_blank"><font size="3">Mix-of-Show</font></a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/2aab8a76c7e761b66eccaca0927787de-Abstract-Conference.html" target="_blank"><font size="3">PTQD</font></a>) got accepted in <b>NeurIPS</b> 2023!</font></li>
+                            <li><font size="3">[Sep 2023]: <a href="https://arxiv.org/abs/2308.06160" target="_blank">DatasetDM</a> and <a href="https://arxiv.org/abs/2305.18292" target="_blank">Mix-of-Show</a> were accepted to <b>NeurIPS 2023</b>!</font></li>
                             <li><font size="3">[July 2023]: <a href="https://arxiv.org/abs/2303.11681" target="_blank"><font size="3">DiffuMask</font></a> was accepted to <b>ICCV 2023</b>!</font></li>
                             <li><font size=3.5">[Dec. 2022]: We organize <a href="https://sites.google.com/view/loveucvpr23/home" target="_blank"><font size="3">LOng-form VidEo Understanding and Generation Workshop & International Challenge @ CVPR'23</font></a>!</font></li>
                             <li><font size=3.5">[Dec. 2022]: We organize <a href="https://rrc.cvc.uab.es/?ch=22&com=introduction" target="_blank"><font size="3">ICDAR2023 Video Text Reading Competition for Dense and Small Text</font></a>!</font></li>
@@ -604,60 +603,6 @@
           </tr>
           
           
-        <!-- EfficientDM -->
-          <tr>
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one" id="EfficientDM">
-                <img src="images/EfficientDM.jpg" alt="">
-              </div>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank">
-                <papertitle><font size="3">EfficientDM: Efficient Quantization-Aware Fine-Tuning of Low-Bit Diffusion Models</font></papertitle>
-              </a>
-              <br><br>
-              <font size="3">Yefei He</font>, <font size="3"> Jing Liu</font>, <strong><font size="3"> Weijia Wu</font></strong>,<font size="3"> Hong Zhou</font>,<font size="3"> Bohan Zhuang</font>.
-              <br><font size="3">
-                    <em>The Twelfth International Conference on Learning Representations(<strong><font size="3.5">ICLR 2024 spotlight</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('EfficientDM_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://arxiv.org/pdf/2310.03270.pdf" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('EfficientDM_bib')"><font size="3">BibTex</font></a> /
-              <p></p>
-              <div id="EfficientDM_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Diffusion models have demonstrated remarkable capabilities in image synthesis and related generative tasks. Nevertheless, their practicality for low-latency
-                    real-world applications is constrained by substantial computational costs and latency issues. Quantization is a dominant way to compress and accelerate diffusion
-                    models, where post-training quantization (PTQ) and quantization-aware training
-                    (QAT) are two main approaches, each bearing its own properties. While PTQ exhibits efficiency in terms of both time and data usage, it may lead to diminished
-                    performance in low bit-width settings. On the other hand, QAT can help alleviate performance degradation but comes with substantial demands on computational and data resources. To capitalize on the advantages while avoiding their respective drawbacks, we introduce a data-free, quantization-aware and parameterefficient fine-tuning framework for low-bit diffusion models, dubbed EfficientDM,
-                    to achieve QAT-level performance with PTQ-like efficiency. Specifically, we propose a quantization-aware variant of the low-rank adapter (QALoRA) that can
-                    be merged with model weights and jointly quantized to low bit-width. The finetuning process distills the denoising capabilities of the full-precision model into
-                    its quantized counterpart, eliminating the requirement for training data. To further
-                    enhance performance, we introduce scale-aware optimization to address ineffective learning of QALoRA due to variations in weight quantization scales across
-                    different layers. We also employ temporal learned step-size quantization to handle
-                    notable variations in activation distributions across denoising steps. Extensive experimental results demonstrate that our method significantly outperforms previous
-                    PTQ-based diffusion models while maintaining similar time and data efficiency.
-                    Specifically, there is only a marginal 0.05 sFID increase when quantizing both
-                    weights and activations of LDM-4 to 4-bit on ImageNet 256 × 256. Compared
-                    to QAT-based methods, our EfficientDM also boasts a 16.2× faster quantization
-                    speed with comparable generation quality, rendering it a compelling choice for
-                    practical applications.
-              </font></div>
-              <div id="EfficientDM_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @article{he2023efficientdm,
-                  title={EfficientDM: Efficient Quantization-Aware Fine-Tuning of Low-Bit Diffusion Models},
-                  author={He, Yefei and Liu, Jing and Wu, Weijia and Zhou, Hong and Zhuang, Bohan},
-                  journal={The Twelfth International Conference on Learning Representations (ICLR 2024)},
-                  year={2024}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-          
-          
         <!-- <table style="width:85%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
             <td style="padding:0px;width:100%;vertical-align:middle;text-align:justify">
@@ -668,43 +613,6 @@
           </tr>
         </tbody></table> -->
 
-        <!-- PTDQ -->
-          <tr>
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one" id="PTDQ">
-                <img src="images/PTDQ2.jpg" alt="">
-              </div>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank">
-                <papertitle><font size="3">PTQD: Accurate Post-Training Quantization for Diffusion Models†</font></papertitle>
-              </a>
-              <br><br>
-              <font size="3">Yefei He</font>, <font size="3">Luping Liu</font>, <font size="3"> Jing Liu</font>, <strong><font size="3"> Weijia Wu</font></strong>,<font size="3"> Hong Zhou</font>,<font size="3"> Bohan Zhuang</font>.
-              <br><font size="3">
-                    <em>Thirty-seventh Conference on Neural Information Processing Systems(<strong><font size="3.5">NeurIPS 2023</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('PTQD_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('PTQD_bib')"><font size="3">BibTex</font></a> /
-              <p></p>
-              <div id="PTQD_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Diffusion models have recently dominated image synthesis and other related generative tasks. However, the iterative denoising process is expensive in computations at inference time, making diffusion models less practical for low-latency and scalable real-world applications. Post-training quantization of diffusion models can significantly reduce the model size and accelerate the sampling process without requiring any re-training. Nonetheless, applying existing post-training quantization methods directly to low-bit diffusion models can significantly impair the quality of generated samples. Specifically, for each denoising step, quantization noise leads to deviations in the estimated mean and mismatches with the predetermined variance schedule. Moreover, as the sampling process proceeds, the quantization noise may accumulate, resulting in a low signal-to-noise ratio (SNR) in late denoising steps. To address these challenges, we propose a unified formulation for the quantization noise and diffusion perturbed noise in the quantized denoising process. We first disentangle the quantization noise into its correlated and residual uncorrelated parts regarding its full-precision counterpart. The correlated part can be easily corrected by estimating the correlation coefficient. For the uncorrelated part, we calibrate the denoising variance schedule to absorb the excess variance resulting from quantization. Moreover, we propose a mixed-precision scheme to choose the optimal bitwidth for each denoising step, which prefers low bits to accelerate the early denoising steps while high bits maintain the high SNR for the late steps.
-              </font></div>
-              <div id="PTQD_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @article{he2023ptqd,
-                  title={PTQD: Accurate Post-Training Quantization for Diffusion Models},
-                  author={He, Yefei and Liu, Luping and Liu, Jing and Wu, Weijia and Zhou, Hong and Zhuang, Bohan},
-                  journal={Proc. Advances In Neural Information Processing Systems (NeurIPS 2023)},
-                  year={2023}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-                
         <!-- DatasetDM -->
           <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
