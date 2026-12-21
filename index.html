@@ -13,11 +13,29 @@
     width: 180px;
     height: 116px;
   }
-  /* Compact list spacing for Research Interests / Recent Updates */
+  /* Compact list spacing for research topics */
   .compact-list { margin: 4px 0 0 0; padding-left: 20px; }
   .compact-list li { line-height: 1.32; margin: 0 0 2px 0; padding: 0; }
   .compact-list li + li { margin-top: 1px; }
-  .hiring-highlight { font-weight: 700; color: #c0392b; }
+
+  .updates-hint { margin-left: 8px; color: #637483; font-size: 12px; white-space: nowrap; }
+  .recent-updates {
+    box-sizing: border-box;
+    max-width: calc(100vw - 56px);
+    max-height: 5lh;
+    overflow-y: auto;
+    margin: 4px 0 0;
+    padding: 0 12px 0 20px;
+    font-size: 16px;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: #9bb7cd #eaf3f9;
+  }
+  .recent-updates li { margin: 0; line-height: inherit; }
+  .recent-updates a { font-size: inherit; }
+  @media (max-width: 768px) {
+    .recent-updates { max-height: 9lh; }
+  }
 
   /* Experience timeline: scoped to preserve the rest of the original template. */
   .experience-timeline { list-style:none; margin:16px 0 0; padding:0; text-align:left; }
@@ -130,7 +148,6 @@
                     </ul>
                     <p>I see coding LLMs as the intelligence layer: operating at a slower timescale to handle planning, high-level control, and memory. Higher-frequency models serve as executors or renderers, translating these plans into physical actions or generated video.</p>
                     <p>If you are interested in either direction, I would be happy to exchange ideas and explore potential collaborations. Please feel free to <a href="mailto:weijiawu96@gmail.com">email me(weijiawu96@gmail.com)</a>.</p>
-                    <p><strong class="hiring-highlight">We are hiring research interns at Huawei Singapore Research Center.</strong></p>
                   </div>
           </section>
         </div>
@@ -164,12 +181,11 @@
             <tbody>
               <tr>
                 <td style="padding:20px;width:100%;vertical-align:middle;text-align:justify">
-                  <heading>
-                      <font size="5">Recent Updates </font>
+                  <heading id="recent-updates">
+                      <font size="5">Recent Updates</font>
                   </heading>
-                  <p>
-                    <font size="3">
-                          <ul class="compact-list">
+                  <span class="updates-hint">Scroll for more &darr;</span>
+                  <ul class="recent-updates" tabindex="0" aria-labelledby="recent-updates">
                             <li><font size="3">[Dec. 2026]: <a href="https://csu-jpg.github.io/LabInstruct.github.io/" target="_blank">LabInstruct</a> was accepted to <b>ICLR 2027</b>!</font></li>
                             <li><font size="3">[Oct. 2026]: <a href="https://arxiv.org/abs/2508.08189" target="_blank">Reinforcement Learning for Multimodal Foundation Models: A Survey</a> got accepted to <b>ACM Computing Surveys</b>!</font></li>
                             <li><font size=3.5">[Mar. 2026]: Received the <a href="http://www.grs.zju.edu.cn/2026/0209/c63080a3133840/page.htm" target="_blank"><font size="3">Excellent Doctoral Dissertation Award of Zhejiang Province</font></a>!</font></li>
@@ -196,18 +212,7 @@
                             <li><font size=3.5">[March 2022]: Serve as a reviewer for ICML 2022.</font></li>
                             <li><font size=3.5">[July 2021]: <i><b>One</b></i> paper got accepted in <b>NeurIPS</b> 2021!</font></li>
                             <li><font size=3.5">[June 2021]: Serve as a reviewer for NeurIPS 2021.</font></li>
-                          </ul>
-
-
-
-                           
-
-<!--<a href="http://personal.ee.surrey.ac.uk/Personal/Y.Song/" target="_blank"><font size="3">-->
-<!--                Dr. Yi-Zhe Song</font></a>-->
-                  </p>
-
-                  </font>
-                  </p>
+                  </ul>
                 </td>
               </tr>
             </tbody>
