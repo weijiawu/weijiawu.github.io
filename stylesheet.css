@@ -242,11 +242,18 @@ img[src="./images/logo.png"]:hover { opacity: 1; }
 
   td[style*="width:63%"],
   td[style*="width:40%"],
-  td[style*="width:25%"] {
+  td[style*="width:25%"],
+  td[style*="width:25%"] + td {
+    box-sizing: border-box;
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     padding: 10px !important;
+  }
+
+  td[style*="width:25%"] + td > div {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
   }
 
   .one, .two,

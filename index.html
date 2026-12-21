@@ -5,11 +5,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-177858501-1"></script>
 
 <style>
-  /* Publication thumbnail size — keep .one / .two / img consistent so hover-swap aligns */
-  .one,
-  .two,
-  .one img,
-  .two img {
+  /* Publication thumbnails */
+  .one, .one img {
     width: 180px;
     height: 116px;
   }
@@ -53,27 +50,22 @@
     .recent-updates { max-height: 9lh; }
   }
 
-  /* Experience timeline: scoped to preserve the rest of the original template. */
-  .experience-timeline { list-style:none; margin:16px 0 0; padding:0; text-align:left; }
-  .experience-timeline > li { position:relative; display:grid; grid-template-columns:180px minmax(0,1fr); gap:36px; margin:0; padding:0 0 12px; }
-  .experience-timeline > li::before { content:""; position:absolute; left:197px; top:6px; width:11px; height:11px; box-sizing:border-box; border:2px solid #9bb7cd; border-radius:50%; background:#fff; z-index:1; }
-  .experience-timeline > li::after { content:""; position:absolute; left:202px; top:17px; bottom:-6px; width:1px; background:#d7e2eb; }
-  .experience-timeline > li:last-child { padding-bottom:0; }
-  .experience-timeline > li:last-child::after { display:none; }
-  .experience-timeline > li.is-current::before { border-color:#1772ad; background:#1772ad; box-shadow:0 0 0 4px #e7f1f8; }
-  .experience-date { padding-top:1px; color:#637483; font-size:13px; line-height:1.5; text-align:right; }
-  .experience-summary { margin:0; font-size:15px; line-height:1.4; }
-  .experience-role { color:#262d33; font-size:15px; font-weight:700; }
-  .experience-org { color:#394750; font-size:15px; }
-  .experience-note { margin:1px 0 0; color:#68737b; font-size:13px; line-height:1.4; }
-  .experience-current { display:inline-block; margin-left:8px; padding:1px 6px; border-radius:4px; color:#176b9c; background:#eaf3f9; font-size:10px; font-weight:600; vertical-align:2px; letter-spacing:.04em; }
-  @media (max-width:600px) {
-    .experience-timeline { margin-top:14px; max-width:calc(100vw - 56px); }
-    .experience-timeline > li { grid-template-columns:minmax(0,1fr); gap:2px; padding:0 0 12px 26px; }
-    .experience-timeline > li::before { left:0; top:5px; }
-    .experience-timeline > li::after { left:5px; top:16px; bottom:-5px; }
-    .experience-date { padding-top:0; text-align:left; font-size:12px; }
-    .experience-summary, .experience-role, .experience-org { font-size:14px; }
+  .review-list, .experience-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 5px 20px;
+    margin: 4px 0 0;
+    font-size: 16px;
+    text-align: left;
+  }
+  .review-list dt { font-weight: 700; }
+  .experience-list dt { color: #586571; }
+  .review-list dd, .experience-list dd { margin: 0; }
+  .experience-list a { font-size: inherit; }
+  @media (max-width: 600px) {
+    .review-list, .experience-list { grid-template-columns: 1fr; gap: 0; }
+    .review-list dt:not(:first-child), .experience-list dt:not(:first-child) { margin-top: 10px; }
+    .experience-list dt { font-size: 14px; }
   }
 </style>
 
@@ -141,17 +133,17 @@
         </tbody></table>
         <style>
           .research-showcase { margin:12px 20px 4px; }
-          .hiking-embed { display:block; width:100%; height:342px; margin:0 0 24px; border:0; }
+          .hiking-embed { display:block; width:100%; max-width:800px; height:296px; margin:0 auto 24px; border:0; }
           .research-interests { min-width:0; text-align:justify; }
           .research-interests .research-copy { font-size:16px; line-height:1.6; }
           .research-copy p { margin:16px 0; }
           @media (max-width:656px) {
             .research-showcase { max-width:calc(100vw - 56px); }
-            .hiking-embed { height:582px; }
+            .hiking-embed { height:496px; }
           }
         </style>
         <div class="research-showcase">
-          <iframe class="hiking-embed" src="hiking-demo.html?v=9" title="Hiking coding animation" loading="lazy" allow="autoplay"></iframe>
+          <iframe class="hiking-embed" src="hiking-demo.html?v=10" title="Hiking coding animation" loading="lazy" allow="autoplay"></iframe>
           <section class="research-interests" aria-label="Research Interests">
                   <heading>
                     <font size="5">Research Interests</font>
@@ -216,7 +208,7 @@
                             <li><font size=3.5">[Nov. 2023]: <i><b>One</b></i> paper (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320323008749" target="_blank"><font size="3">DSText V2</font></a>) got accepted in <b>Pattern Recognition</b> 2024!</font></li>
                             <li><font size=3.5">[Nov. 2023]: <i><b>One</b></i> paper (<a href="https://arxiv.org/abs/2311.17450" target="_blank"><font size="3">CisDQ</font></a>) got accepted in <b>IEEE TCSVT</b> 2023!</font></li>
                             <li><font size=3.5">[Sep 2023]: <i><b>Three</b></i> papers (<a href="https://arxiv.org/abs/2308.06160" target="_blank"><font size="3">DatasetDM</font></a>, <a href="https://arxiv.org/abs/2305.18292" target="_blank"><font size="3">Mix-of-Show</font></a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/2aab8a76c7e761b66eccaca0927787de-Abstract-Conference.html" target="_blank"><font size="3">PTQD</font></a>) got accepted in <b>NeurIPS</b> 2023!</font></li>
-                            <li><font size=3.5">[July 2023]: <i><b>Three</b></i> papers (<a href="https://arxiv.org/abs/2303.11681" target="_blank"><font size="3">DiffuMask</font></a>, <a href="https://openaccess.thecvf.com/content/ICCV2023/html/Zhao_Generative_Prompt_Model_for_Weakly_Supervised_Object_Localization_ICCV_2023_paper.html" target="_blank"><font size="3">GenPromp</font></a>, <a href="https://openaccess.thecvf.com/content/ICCV2023/html/He_BiViT_Extremely_Compressed_Binary_Vision_Transformers_ICCV_2023_paper.html" target="_blank"><font size="3">BiViT</font></a>) got accepted in <b>ICCV</b> 2023!</font></li>
+                            <li><font size="3">[July 2023]: <a href="https://arxiv.org/abs/2303.11681" target="_blank"><font size="3">DiffuMask</font></a> was accepted to <b>ICCV 2023</b>!</font></li>
                             <li><font size=3.5">[Dec. 2022]: We organize <a href="https://sites.google.com/view/loveucvpr23/home" target="_blank"><font size="3">LOng-form VidEo Understanding and Generation Workshop & International Challenge @ CVPR'23</font></a>!</font></li>
                             <li><font size=3.5">[Dec. 2022]: We organize <a href="https://rrc.cvc.uab.es/?ch=22&com=introduction" target="_blank"><font size="3">ICDAR2023 Video Text Reading Competition for Dense and Small Text</font></a>!</font></li>
                             <li><font size=3.5">[June 2022]: <i><b>One</b></i> paper got accepted in <b>ICIP</b> 2022!</font></li>
@@ -227,56 +219,6 @@
                 </td>
               </tr>
             </tbody>
-
-			
-			<tbody>
-              <tr>
-                <td style="padding:20px;width:100%;vertical-align:middle;text-align:justify">
-                  <heading id="experience">
-                      <font size="5">Experience </font>
-                  </heading>
-                  <ol class="experience-timeline" aria-label="Career timeline, most recent first">
-                    <li class="is-current">
-                      <div class="experience-date"><time datetime="2025-04">Apr. 2025</time> &mdash; Present</div>
-                      <div>
-                        <p class="experience-summary"><strong class="experience-role">Senior Researcher</strong> &middot; <span class="experience-org">Huawei Singapore Research Center</span><span class="experience-current">CURRENT</span></p>
-                        <p class="experience-note">Working with <a href="https://personal.ntu.edu.sg/hanwangzhang/" target="_blank">Prof. Hanwang Zhang</a></p>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="experience-date"><time datetime="2023-12">Dec. 2023</time> &mdash; <time datetime="2025-04">Apr. 2025</time></div>
-                      <div>
-                        <p class="experience-summary"><strong class="experience-role">Research Fellow</strong> &middot; <span class="experience-org"><a href="https://sites.google.com/view/showlab" target="_blank">Show lab</a>, NUS</span></p>
-                        <p class="experience-note">Working with <a href="https://scholar.google.com/citations?user=h1-3lSoAAAAJ&amp;hl=zh-CN" target="_blank">Asst Prof. Mike Shou</a></p>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="experience-date"><time datetime="2022-08">Aug. 2022</time> &mdash; <time datetime="2023-08">Aug. 2023</time></div>
-                      <div>
-                        <p class="experience-summary"><strong class="experience-role">Visiting PhD Student</strong> &middot; <span class="experience-org"><a href="https://sites.google.com/view/showlab" target="_blank">Show lab</a>, NUS</span></p>
-                        <p class="experience-note">Led by <a href="https://scholar.google.com/citations?user=h1-3lSoAAAAJ&amp;hl=zh-CN" target="_blank">Asst Prof. Mike Shou</a></p>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="experience-date"><time datetime="2022-01">Jan. 2022</time> &mdash; <time datetime="2023-08">Aug. 2023</time></div>
-                      <div>
-                        <p class="experience-summary"><strong class="experience-role">Research Intern</strong> &middot; <span class="experience-org">MMU, KuaiShou</span></p>
-                        <p class="experience-note">Led by <a href="https://scholar.google.com/citations?user=cPyOunQAAAAJ" target="_blank">Jiahong Li</a></p>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="experience-date"><time datetime="2021-01">Jan. 2021</time> &mdash; <time datetime="2022-01">Jan. 2022</time></div>
-                      <div>
-                        <p class="experience-summary"><strong class="experience-role">Research Intern</strong> &middot; <span class="experience-org">MMU, KuaiShou</span></p>
-                        <p class="experience-note">Led by <a href="https://scholar.google.com/citations?user=4nL1cDEAAAAJ&amp;hl=en" target="_blank">Debing Zhang</a></p>
-                      </div>
-                    </li>
-                  </ol>
-                </td>
-              </tr>
-            </tbody>
-			
-		
           </table>
 		  
 
@@ -474,26 +416,11 @@
         </tr>
 
         <!-- WEAVE-->
-        <tr onmouseout="WEAVE_stop()" onmouseover="WEAVE_start()">
+        <tr>
           <td style="padding:5px;width:25%;vertical-align: top">
-
-            <div class="one">
-              <div class="two" id='weave'>
-                <img src='images/weave1.png'>
-              </div>
-              <img src='images/weave1.png'>
+            <div class="one" id="weave">
+              <img src="images/weave1.png" alt="">
             </div>
-
-            <script type="text/javascript">
-              function WEAVE_start() {
-                document.getElementById('WEAVE').style.opacity = "1";
-              }
-
-              function WEAVE_stop() {
-                document.getElementById('WEAVE').style.opacity = "0";
-              }
-              WEAVE_stop()
-            </script>
           </td>
           <td style="padding:5px;width:100%;vertical-align:top">
             <a href="https://arxiv.org/abs/2511.11434" target="_blank">
@@ -531,26 +458,11 @@
         </tr>
 
         <!-- IJCV -->
-        <tr onmouseout="IJCV_stop()" onmouseover="IJCV_start()">
+        <tr>
           <td style="padding:5px;width:25%;vertical-align: top">
-
-            <div class="one">
-              <div class="two" id='IJCV'>
-                <img src='images/IJCV.jpg'>
-              </div>
-              <img src='images/IJCV.jpg'>
+            <div class="one" id="IJCV">
+              <img src="images/IJCV.jpg" alt="">
             </div>
-
-            <script type="text/javascript">
-              function IJCV_start() {
-                document.getElementById('IJCV_PTDQ').style.opacity = "1";
-              }
-
-              function IJCV_stop() {
-                document.getElementById('IJCV_PTDQ').style.opacity = "0";
-              }
-              IJCV_stop()
-            </script>
           </td>
           <td style="padding:5px;width:100%;vertical-align:top">
             <a href="https://arxiv.org/abs/2311.14284" target="_blank">
@@ -587,26 +499,11 @@
         </tr>
 
         <!-- MovieBench -->
-        <tr onmouseout="moviebench_stop()" onmouseover="moviebench_start()">
+        <tr>
           <td style="padding:5px;width:25%;vertical-align: top">
-
-            <div class="one">
-              <div class="two" id='MovieBench'>
-                <img src='images/moviebench.jpg'>
-              </div>
-              <img src='images/moviebench.jpg'>
+            <div class="one" id="MovieBench">
+              <img src="images/moviebench.jpg" alt="">
             </div>
-
-            <script type="text/javascript">
-              function moviebench_start() {
-                document.getElementById('moviebench_PTDQ').style.opacity = "1";
-              }
-
-              function moviebench_stop() {
-                document.getElementById('moviebench_PTDQ').style.opacity = "0";
-              }
-              moviebench_stop()
-            </script>
           </td>
           <td style="padding:5px;width:100%;vertical-align:top">
             <a href="https://arxiv.org/abs/2411.15262" target="_blank">
@@ -651,8 +548,6 @@
             </td>
           </tr>
         </tbody></table> -->
-        
-        <table style="width:95%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
         
         <!-- DragAnything -->
           <tr>
@@ -710,24 +605,11 @@
           
           
         <!-- EfficientDM -->
-          <tr onmouseout="EfficientDM_stop()" onmouseover="EfficientDM_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='EfficientDM'>
-                  <img src='images/EfficientDM.jpg'>
-                </div>
-                <img src='images/EfficientDM.jpg'>
+              <div class="one" id="EfficientDM">
+                <img src="images/EfficientDM.jpg" alt="">
               </div>
-              <script type="text/javascript">
-                function bivit_start() {
-                  document.getElementById('EfficientDM_PTDQ').style.opacity = "1";
-                }
-
-                function bivit_stop() {
-                  document.getElementById('EfficientDM_PTDQ').style.opacity = "0";
-                }
-                  EfficientDM_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank">
@@ -786,28 +668,12 @@
           </tr>
         </tbody></table> -->
 
-        <table style="width:95%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-        
         <!-- PTDQ -->
-          <tr onmouseout="PTDQ_stop()" onmouseover="PTDQ_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='PTDQ'>
-                  <img src='images/PTDQ2.jpg'>
-                </div>
-                <img src='images/PTDQ2.jpg'>
+              <div class="one" id="PTDQ">
+                <img src="images/PTDQ2.jpg" alt="">
               </div>
-
-              <script type="text/javascript">
-                function bivit_start() {
-                  document.getElementById('Neurips2023_PTDQ').style.opacity = "1";
-                }
-
-                function bivit_stop() {
-                  document.getElementById('Neurips2023_PTDQ').style.opacity = "0";
-                }
-                            PTDQ_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/pdf/2305.10657.pdf" target="_blank">
@@ -840,26 +706,11 @@
           </tr>
                 
         <!-- DatasetDM -->
-          <tr onmouseout="bivit_stop()" onmouseover="DatasetDM_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-
-              <div class="one">
-                <div class="two" id='DatasetDM'>
-                  <img src='images/datasetdm2.jpg'>
-                </div>
-                <img src='images/datasetdm2.jpg'>
+              <div class="one" id="DatasetDM">
+                <img src="images/datasetdm2.jpg" alt="">
               </div>
-
-              <script type="text/javascript">
-                function bivit_start() {
-                  document.getElementById('Neurips2023').style.opacity = "1";
-                }
-
-                function bivit_stop() {
-                  document.getElementById('Neurips2023').style.opacity = "0";
-                }
-                  bivit_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/abs/2308.06160" target="_blank">
@@ -896,128 +747,12 @@
                 
                 
                 
-        <!-- BiViT -->
-          <tr onmouseout="bivit_stop()" onmouseover="bivit_start()">
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='bivit'>
-                  <img src='images/bivit1.jpg'>
-                </div>
-                <img src='images/bivit1.jpg'>
-              </div>
-              <script type="text/javascript">
-                function bivit_start() {
-                  document.getElementById('ICCV2023').style.opacity = "1";
-                }
-
-                function bivit_stop() {
-                  document.getElementById('ICCV2023').style.opacity = "0";
-                }
-                  bivit_stop()
-              </script>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/abs/2211.07091" target="_blank">
-                <papertitle><font size="3">BiViT: Extremely Compressed Binary Vision Transformers</font></papertitle>
-              </a>
-              <br><br>
-              <font size="3">Yefei He</font>,<font size="3">Zhenyu Lou</font>,,<font size="3">Luoming Zhang</font><strong><font size="3"> Weijia Wu</font></strong>,  <font size="3"> Bohan Zhuang</font>, <font size="3"> Hong Zhou</font>.
-              <br><font size="3">
-                    <em>International Conference on Computer Vision Conference (<strong><font size="3.5">ICCV2023</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('bivit_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://arxiv.org/abs/2211.07091" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('bivit_bib')"><font size="3">BibTex</font></a> /
-              <p></p>
-              <div id="bivit_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Model binarization can significantly compress model size, reduce energy consumption, and accelerate inference through efficient bit-wise operations. Although binarizing convolutional neural networks have been extensively studied, there is little work on exploring binarization on vision Transformers which underpin most recent breakthroughs in visual recognition. To this end, we propose to solve two fundamental challenges to push the horizon of Binary Vision Transformers (BiViT). First, the traditional binary method does not take the long-tailed distribution of softmax attention into consideration, bringing large binarization errors in the attention module. To solve this, we propose Softmax-aware Binarization, which dynamically adapts to the data distribution and reduces the error caused by binarization. Second, to better exploit the information of the pretrained model and restore accuracy, we propose a Cross-layer Binarization scheme and introduce learnable channel-wise scaling factors for weight binarization. The former decouples the binarization of self-attention and MLP to avoid mutual interference while the latter enhances the representation capacity of binarized models. Overall, our method performs favorably against state-of-the-arts by 19.8% on the TinyImageNet dataset. On ImageNet, BiViT achieves a competitive 70.8% Top-1 accuracy over Swin-T model, outperforming the existing SOTA methods by a clear margin.
-              </font></div>
-              <div id="bivit_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @InProceedings{he2022bivit,<br>
-                title={Bivit: Extremely compressed binary vision transformer},
-                author={He, Yefei and Lou, Zhenyu and Zhang, Luoming and Wu, Weijia and Zhuang, Bohan and Zhou, Hong},
-                booktitle = {International Conference on Computer Vision Conference 2023},<br>
-                year = {2023}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-          
-          
-        <!-- GPM -->
-          <tr onmouseout="GPM_stop()" onmouseover="GPM_start()">
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='GPM'>
-                  <img src='images/GPM1.jpg'>
-                </div>
-                <img src='images/GPM1.jpg'>
-              </div>
-              <script type="text/javascript">
-                function GPM_start() {
-                  document.getElementById('ICCV2023').style.opacity = "1";
-                }
-
-                function GPM_stop() {
-                  document.getElementById('ICCV2023').style.opacity = "0";
-                }
-                  GPM_stop()
-              </script>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/abs/2307.09756" target="_blank">
-                <papertitle><font size="3">Generative Prompt Model for Weakly Supervised Object Localization</font></papertitle>
-              </a>
-              <br><br>
-              <font size="3">Yuzhong Zhao</font>,<font size="3">Qixiang Ye</font>,<strong><font size="3"> Weijia Wu</font></strong>,  <font size="3"> Chunhua Shen</font>, <font size="3"> Fan Wan</font>.
-              <br><font size="3">
-                    <em>International Conference on Computer Vision Conference (<strong><font size="3.5">ICCV2023</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('GPM_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://arxiv.org/abs/2307.09756" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('GPM_bib')"><font size="3">BibTex</font></a> /
-              <a href="https://github.com/callsys/GenPromp" target="_blank" target="_blank"><font size="3">GitHub</font></a> /
-              <p></p>
-              <div id="GPM_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Weakly supervised object localization (WSOL) remains challenging when learning object localization models from image category labels. Conventional methods that discriminatively train activation models ignore representative yet less discriminative object parts. In this study, we propose a generative prompt model (GenPromp), defining the first generative pipeline to localize less discriminative object parts by formulating WSOL as a conditional image denoising procedure. During training, GenPromp converts image category labels to learnable prompt embeddings which are fed to a generative model to conditionally recover the input image with noise and learn representative embeddings. During inference, enPromp combines the representative embeddings with discriminative embeddings (queried from an off-the-shelf vision-language model) for both representative and discriminative capacity. The combined embeddings are finally used to generate multi-scale high-quality attention maps, which facilitate localizing full object extent. Experiments on CUB-200-2011 and ILSVRC show that GenPromp respectively outperforms the best discriminative models by 5.2% and 5.6% (Top-1 Loc), setting a solid baseline for WSOL with the generative model.
-              </font></div>
-              <div id="GPM_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @InProceedings{zhao2023GPM,<br>
-                author = {Yuzhong Zhao, Qixiang Ye, Weijia Wu, Chunhua Shen, Fang Wan},<br>
-                title = {Generative Prompt Model for Weakly Supervised Object Localization},<br>
-                booktitle = {International Conference on Computer Vision Conference 2023},<br>
-                year = {2023}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-          
-          
         <!-- DiffuMask -->
-          <tr onmouseout="DiffuMask_stop()" onmouseover="DiffuMask_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='DiffuMask'>
-                  <img src='images/DiffuMask1.jpg'>
-                </div>
-                <img src='images/DiffuMask1.jpg'>
+              <div class="one" id="DiffuMask">
+                <img src="images/DiffuMask1.jpg" alt="">
               </div>
-              <script type="text/javascript">
-                function DiffuMask_start() {
-                  document.getElementById('neurips2021').style.opacity = "1";
-                }
-
-                function DiffuMask_stop() {
-                  document.getElementById('neurips2021').style.opacity = "0";
-                }
-                  DiffuMask_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/abs/2303.11681" target="_blank">
@@ -1067,25 +802,11 @@
         <!-- <table style="width:95%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> -->
 		
 		<!-- ECCV2022 TransDETR -->
-          <tr onmouseout="ECCV2022_stop()" onmouseover="ECCV2022_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='TransDETR'>
-                  <img src='images/TransDETR.jpg'>
-                </div>
-                <img src='images/TransDETR.jpg'>
+              <div class="one" id="TransDETR">
+                <img src="images/TransDETR.jpg" alt="">
               </div>
-
-              <script type="text/javascript">
-                function ECCV2022_start() {
-                  document.getElementById('neurips2021').style.opacity = "1";
-                }
-
-                function ECCV2022_stop() {
-                  document.getElementById('neurips2021').style.opacity = "0";
-                }
-                ECCV2022_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/abs/2203.10539" target="_blank">
@@ -1127,120 +848,6 @@
 		  
 		
 
-		<!-- ECCV2022 CoText -->
-          <tr onmouseout="ECCV2022_1_stop()" onmouseover="ECCV2022_1_start()">
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='CoText'>
-                  <img src='images/CoText.jpg'>
-                </div>
-                <img src='images/CoText.jpg'>
-              </div>
-
-              <script type="text/javascript">
-                function ECCV2022_1_start() {
-                  document.getElementById('neurips2021').style.opacity = "1";
-                }
-
-                function ECCV2022_1_stop() {
-                  document.getElementById('neurips2021').style.opacity = "0";
-                }
-                ECCV2022_1_stop()
-              </script>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/abs/2203.10539" target="_blank">
-                <papertitle><font size="3">Real-time End-to-End Video Text Spotter with Contrastive Representation Learning</font></papertitle>
-              </a>
-              <br><br>
-               <strong><font size="3"> Weijia Wu</font></strong>, <font size="3">Zhuang Li</font>, <font size="3">Jiahong Li</font>, <font size="3"> Chunhua Shen</font>, <font size="3">  Size Li</font>, <font size="3">  Zhongyuan Wang</font>, <font size="3">  Ping Luo</font>,
-                <font size="3"> Hong Zhou</font> <font size="3"></font>.
-              <br><font size="3">
-							<em>arxiv (<strong><font size="3.5">arxiv</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('ECCV2022_1_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://arxiv.org/abs/2207.08417" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('ECCV2022_1_bib')"><font size="3">BibTex</font></a> /
-			  <a href="https://github.com/weijiawu/CoText" target="_blank" target="_blank"><font size="3">Code</font></a> /
-			  <a href="https://www.youtube.com/watch?v=zXgEzWhfGBM" target="_blank" target="_blank"><font size="3">Youtube Demo</font></a> /
-              <p></p>
-              <div id="ECCV2022_1_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Video text spotting(VTS) is the task that requires simultaneously detecting, tracking and recognizing text instances in the video. Existing video text spotting methods typically develop sophisticated pipelines and multiple models, which is no friend for real-time applications. Here we propose a real-time end-to-end video text spotter with Contrastive Representation learning (CoText). Our contributions are four-fold: 1) For the first time, we simultaneously address the three tasks (e.g., text detection, tracking, recognition) in a real-time end-to-end trainable framework.
-				2) Like humans, CoText tracks and recognizes texts by comprehending them, relating them each other with visual and semantic representations. 3) With contrastive learning, CoText models long-range dependencies and learning temporal information across multiple frames. 4) A simple, light-weight architecture is designed for effective and accurate performance, including GPU-parallel detection post-processing, CTCbased recognition head with Masked RoI, and track head with contrastive learning. Extensive experiments show the superiority of our method. Especially, CoText achieves an video text spotting IDF1 of 72.0% at 35.2 FPS on ICDAR2015video, with 10.5% and 26.2 FPS improvement
-				the previous best method.
-              </font></div>
-              <div id="ECCV2022_1_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @InProceedings{wu2022cotext,<br>
-                author = {Wu, Weijia and Li, Zhuang and Li, Jiahong and Shen, Chunhua and Zhou, Hong and Li, Size and Luo, Ping},<br>
-                title = {Real-time End-to-End Video Text Spotter with Contrastive Representation Learning},<br>
-                booktitle = {arxiv},<br>
-                year = {2022}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-		  
-		<!-- ICIP -->
-          <tr onmouseout="ICIP_stop()" onmouseover="ICIP_start()">
-            <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='ICIP'>
-                  <img src='images/ICIP.jpg'>
-                </div>
-                <img src='images/ICIP.jpg'>
-              </div>
-              <script type="text/javascript">
-                function ICIP_start() {
-                  document.getElementById('neurips2021').style.opacity = "1";
-                }
-
-                function ICIP_stop() {
-                  document.getElementById('neurips2021').style.opacity = "0";
-                }
-                ICIP_stop()
-              </script>
-            </td>
-            <td style="padding:5px;width:100%;vertical-align:top">
-              <a href="https://arxiv.org/pdf/2011.13307.pdf" target="_blank">
-                <papertitle><font size="3">Polygon-free: Unconstrained Scene Text Detection with Box Annotations</font></papertitle>
-              </a>
-              <br><br>
-               <strong><font size="3"> Weijia Wu</font></strong>, <font size="3">Enze Xie</font>, <font size="3"> Ruimao Zhang</font>, <font size="3"> Wenhai Wang</font>, <font size="3">  Ping Luo</font>
-                <font size="3"> Hong Zhou</font> <font size="3"></font>.
-              <br><font size="3">
-							<em>International Conference on Information Processing (<strong><font size="3.5">ICIP2022</font></strong>)</em>,
-              </font>
-              <br>
-              <p></p>
-              <a href="javascript:void(0);" onclick="myFunction('ICIP_abs')"><font size="3">Abstract</font></a> /
-             <a href="https://cmsworkshops.com/ICIP2022/Papers/Uploads/Proposals/PaperNum/1868/20220312010953_729952_1868.pdf" target="_blank" target="_blank"><font size="3">arXiv</font></a> /
-              <a href="javascript:void(0);" onclick="myFunction('ICIP2022_bib')"><font size="3">BibTex</font></a> /
-			  <a href="https://github.com/weijiawu/Polygon-free-Unconstrained-Scene-Text-Detection-with-Box-Annotations" target="_blank" target="_blank"><font size="3">Code</font></a> /
-              <p></p>
-              <div id="ICIP_abs" style="display:none; text-align:justify;min-width:350px;"><font size="3">
-                <em> Although a polygon is a more accurate representation than an upright bounding box for text detection, the annotations of polygons are extremely expensive and challenging.
-Unlike existing works that employ fully-supervised training with polygon annotations, this study proposes an unconstrained text detection system termed Polygon-free (PF), in which most existing polygon-based text detectors (e.g.,PSENet [33],DB [16]) are trained with only upright bounding box annotations. Our core idea is to transfer knowledge
-from synthetic data to real data to enhance the supervision information of upright bounding boxes. This is made possible with a simple segmentation network, namely Skeleton Attention Segmentation Network (SASN), that includes three vital components (i.e., channel attention, spatial attention
-and skeleton attention map) and one soft cross-entropy loss. Experiments demonstrate that the proposed Polygonfree system can combine general detectors (e.g., EAST, PSENet, DB) to yield surprisingly high-quality pixel-level results with only upright bounding box annotations on a
-variety of datasets (e.g., ICDAR2019-Art, TotalText, ICDAR2015). For example, without using polygon annotations, PSENet achieves an 80.5% F-score on TotalText [3](vs. 80.9% of fully supervised counterpart), 31.1% better than training directly with upright bounding box annotations, and saves 80%+ labeling costs. We hope that
-PF can provide a new perspective for text detection to reduce the labeling costs.
-              </font></div>
-              <div id="ICIP2022_bib" style="font-family:Courier;display:none;min-width:350px;"><font size="2">
-                <br>
-                @InProceedings{wu2022polygon,<br>
-                author = {Weijia Wu and Enze Xie and Ruimao Zhang and Wenhai Wang and Ping Luo and Hong Zhou},<br>
-                title = {Polygon-free: Unconstrained Scene Text Detection with Box Annotations},<br>
-                booktitle = {IInternational Conference on Information Processing},<br>
-                year = {2022}<br>
-                }
-              </font></div>
-              </td>
-          </tr>
-		  
-		  
 		<!-- ICML workshop -->
           <!-- <tr onmouseout="ICMLworkshop_stop()" onmouseover="ICMLworkshop_start()">
             <td style="padding:5px;width:25%;vertical-align: top">
@@ -1313,25 +920,11 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
 		 -->
 
          <!-- ICCV - HANDWRITING RECOGNITION -->
-          <tr onmouseout="neurips2021_stop()" onmouseover="neurips2021_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-
-              <div class="one">
-                <div class="two" id='neurips2021'>
-                  <img src='images/neurips220212.jpg'>
-                </div>
-                <img src='images/neurips220212.jpg'>
+              <div class="one" id="neurips2021">
+                <img src="images/neurips220212.jpg" alt="">
               </div>
-              <script type="text/javascript">
-                function neurips2021_start() {
-                  document.getElementById('neurips2021').style.opacity = "1";
-                }
-
-                function neurips2021_stop() {
-                  document.getElementById('neurips2021').style.opacity = "0";
-                }
-                neurips2021_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://arxiv.org/pdf/2112.04888.pdf" target="_blank">
@@ -1384,24 +977,11 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
 
 
          <!-- ACCV - HANDWRITING RECOGNITION -->
-          <tr onmouseout="accv2020_stop()" onmouseover="accv2020_start()">
+          <tr>
             <td style="padding:5px;width:25%;vertical-align: top">
-              <div class="one">
-                <div class="two" id='accv2020'>
-                  <img src='images/accv20201.jpg'>
-                </div>
-                <img src='images/accv20201.jpg'>
+              <div class="one" id="accv2020">
+                <img src="images/accv20201.jpg" alt="">
               </div>
-              <script type="text/javascript">
-                function accv2020_start() {
-                  document.getElementById('accv2020').style.opacity = "1";
-                }
-
-                function accv2020_stop() {
-                  document.getElementById('accv2020').style.opacity = "0";
-                }
-                accv2020_stop()
-              </script>
             </td>
             <td style="padding:5px;width:100%;vertical-align:top">
               <a href="https://openaccess.thecvf.com/content/ACCV2020/papers/Wu_Synthetic-to-Real_Unsupervised_Domain_Adaptation_for_Scene_Text_Detection_in_the_ACCV_2020_paper.pdf" target="_blank">
@@ -1434,10 +1014,9 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
               </font></div>
               </td>
           </tr>
-	  
-	  
-	    
-	    <table
+        </tbody></table>
+
+        <table
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
 			<tbody>
 			  <tr>
@@ -1446,43 +1025,20 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
 				  <heading>
 					  <font size="5">Academic Service</font>
 				  </heading>
-				  <p>
-                  <heading><font size="4">Workshop Organization</font></heading>
+                  <div>
+                    <heading><font size="4">Workshop Organization</font></heading>
+                  </div>
                   <ul class="compact-list" style="margin-bottom:18px;font-size:16px">
                     <li><strong>Organizer</strong>, <a href="https://aistory2026.github.io/" target="_blank">CVPR 2026 Workshop on Generative AI for Storytelling (AISTORY)</a>.</li>
                     <li><strong>Organizer</strong>, <a href="https://sites.google.com/view/loveucvpr23/home" target="_blank">Long-form Video Understanding and Generation Workshop &amp; International Challenge @ CVPR 2023</a>.</li>
                     <li><strong>Organizer</strong>, <a href="https://rrc.cvc.uab.es/?ch=22&amp;com=introduction" target="_blank">ICDAR 2023 Video Text Reading Competition for Dense and Small Text</a>.</li>
                   </ul>
-				  <heading><font size="4">Conference Review</font></heading>
-				  <p>
-				  <p>
-					<font size="3">
-							<li><sup></strong></font></sup><font size=3.5">International Conference on Machine Learning(ICML), 2022, 2023, 2024, 2025.</li>
-							<li><sup></strong></font></sup><font size=3.5">Neural Information Processing Systems(NeurIPS), 2021, 2022, 2023, 2024.</li>
-							<li><sup></strong></font></sup><font size=3.5">Track Datasets and Benchmarks of Neural Information Processing Systems(NeurIPS), 2021, 2022, 2023, 2024, 2025.</li>
-                            <li><sup></strong></font></sup><font size=3.5">The Association for Computational Linguistics (ACL) 2024.</li>
-                            <li><sup></strong></font></sup><font size=3.5">International Conference on Learning Representations(ICLR), 2023, 2024, 2025.</li>
-                            <li><sup></strong></font></sup><font size=3.5">The Association for the Advancement of Artificial Intelligence(AAAI), 2025.</li>
-                            <li><sup></strong></font></sup><font size=3.5">IEEE/CVF Conference on Computer Vision and Pattern Recognition(CVPR), 2024, 2025.</li>
-                            <li><sup></strong></font></sup><font size=3.5">European Conference on Computer Vision (ECCV), 2024.</li>
-                            <li><sup></strong></font></sup><font size=3.5">International Conference on Computer Vision (ICCV), 2025.</li>
-                            <li><sup></strong></font></sup><font size=3.5">International Conference and Exhibition on Computer Graphics and Interactive Techniques (SIGGRAPH), 2025.</li>  
-                            <li><sup></strong></font></sup><font size=3.5">ACM International Conference on Multimedia (ACM MM), 2025.</li>  
-				  </p>
-				  
-				  <heading><font size="4">Journal Review</font></heading>
-                  <p>
-                <p>
-                  <font size="3">
-                          <li><sup></strong></font></sup><font size=3.5">IEEE Transactions on Neural Networks and Learning Systems (TNNLS).</li>
-                          <li><sup></strong></font></sup><font size=3.5">IEEE Transactions on Circuits and Systems for Video Technology (TCSVT).</li>
-                          <li><sup></strong></font></sup><font size=3.5">IEEE Transactions on Multimedia (TMM).</li>
-                          <li><sup></strong></font></sup><font size=3.5">International Journal of Computer Vision (IJCV).</li>
-                          <li><sup></strong></font></sup><font size=3.5">Transactions on Multimedia Computing Communications and Applications (ACM TOMM).</li>
-                          <li><sup></strong></font></sup><font size=3.5">Engineering Applications of Artificial Intelligence (EAAI).</li>
-                </p>
-				  </font>
-				  </p>
+                  <dl class="review-list">
+                    <dt>Conference Review</dt>
+                    <dd>ICML, <span title="Including the Datasets and Benchmarks Track">NeurIPS</span>, ACL, ICLR, AAAI, CVPR, ECCV, ICCV, SIGGRAPH, ACM MM</dd>
+                    <dt>Journal Review</dt>
+                    <dd>TNNLS, TCSVT, TMM, IJCV, ACM TOMM, EAAI</dd>
+                  </dl>
 				</td>
 			  </tr>
 			</tbody>
@@ -1519,16 +1075,27 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
 				</td>
 			  </tr>
 			</tbody>
-		
+            <tbody>
+              <tr>
+                <td style="padding:20px;">
+                  <heading id="experience"><font size="5">Experience</font></heading>
+                  <dl class="experience-list" aria-labelledby="experience">
+                    <dt><time datetime="2025-04">Apr 2025</time> &ndash; Present</dt>
+                    <dd>Senior Researcher, Huawei Singapore Research Center</dd>
+                    <dt><time datetime="2023-12">Dec 2023</time> &ndash; <time datetime="2025-04">Apr 2025</time></dt>
+                    <dd>Research Fellow, <a href="https://sites.google.com/view/showlab" target="_blank">Show Lab</a>, NUS</dd>
+                    <dt><time datetime="2022-08">Aug 2022</time> &ndash; <time datetime="2023-08">Aug 2023</time></dt>
+                    <dd>Visiting PhD Student, <a href="https://sites.google.com/view/showlab" target="_blank">Show Lab</a>, NUS</dd>
+                    <dt><time datetime="2021-01">Jan 2021</time> &ndash; <time datetime="2023-08">Aug 2023</time></dt>
+                    <dd>Research Intern, MMU, Kuaishou</dd>
+                  </dl>
+                </td>
+              </tr>
+            </tbody>
         </table>
 
 		  
-      <table align=center width=600px>
-      <tr><td align=center width=600px>
-          <center><img src = "./images/logo.png" height="75x"></img><br></center>
-
-      </td></tr>
-      </table>
+        <img src="./images/logo.png" alt="" style="display:block;width:735px;max-width:calc(100vw - 56px);height:auto;margin:0 auto">
 
         <!-- Footer - Template Credits -->
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -1545,7 +1112,7 @@ tasks with only 1/10 training resources compared with CLIP and WenLan, while sho
 
       </td>
     </tr>
-  </table>
+  </tbody></table>
 
         <table align=center width=300px>
       <tr><td align=center width=300px>

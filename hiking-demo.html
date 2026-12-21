@@ -17,18 +17,32 @@
 .code li:before{content:attr(data-line);counter-increment:none;font-size:8px;right:calc(100% + 7px)}
 .terminal{flex-shrink:0;min-height:46px;color:#a8b8c4;padding:8px 12px}
 .frame-readout{position:absolute;bottom:12px;right:12px;padding:5px 7px;border-radius:4px;background:#1e252dbd;color:#e6edf4;font:9px monospace;pointer-events:none;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.chapters{padding:4px 8px}.chapter-title{padding-top:7px;font-size:9px}.terminal{min-height:42px;font-size:8px}.topbar .title{margin-left:3px;font-size:9px}.topbar .tag{font-size:7px}.code{padding-top:8px;padding-bottom:8px}}
-/* Compact desktop strip, with enough space for all nine source lines. */
+/* Keep the controls and all nine source lines visible in the compact embed. */
+.topbar{height:26px}
+.controls{height:32px}
+.panel-heading{height:22px}
+.chapters{padding:3px 8px}
+.chapter-title{padding-top:4px}
+.code{padding:4px 0 4px 29px;font-size:10px;line-height:1.35}
+.code li{height:13.5px;min-height:13.5px;padding-right:4px}
+.terminal{min-height:32px;padding:4px 12px;font-size:8px}
+video{object-fit:contain;background:#b4c2cd}
+.caption{top:8px;font-size:10px;padding:4px 8px}
 @media(min-width:601px){
-  .panels{height:270px;grid-template-columns:50% 50%}
-  .panel-heading{height:25px}
-  .chapters{padding:4px 9px}
-  .chapter-title{padding-top:6px}
-  .code{padding-top:7px;padding-bottom:7px;font-size:10px;line-height:1.55}
-  .code li{height:15.5px;min-height:15.5px}
-  .terminal{min-height:32px;padding:6px 12px;font-size:8px}
-  video{object-fit:contain;background:#b4c2cd}
-  .caption{top:8px;font-size:10px;padding:4px 8px}
+  .panels{height:236px;grid-template-columns:1fr 44%}
+}
+@media(max-width:600px){
+  .panels{grid-template-rows:236px 200px}
+  .editor,.render{height:auto}
+  .chapter-title{font-size:9px}
+  .topbar .title{margin-left:3px;font-size:9px}
+  .topbar .tag{font-size:7px}
+  .controls{gap:8px;padding:0 9px}
+}
+@media(max-width:320px){
+  .code{padding-left:23px}
+  .code li{padding-left:3px;min-width:0;height:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .code li::before{white-space:nowrap;right:calc(100% + 5px)}
 }
 </style>
 </head>
